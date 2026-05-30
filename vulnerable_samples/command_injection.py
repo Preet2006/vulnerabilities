@@ -1,6 +1,5 @@
-import os
+import subprocess
 
 
 def ping_host(host):
-    cmd = "ping -c 1 " + host
-    return os.system(cmd)
+    return subprocess.run(["ping", "-c", "1", host], capture_output=True, text=True)
